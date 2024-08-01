@@ -3,6 +3,7 @@ package keccak
 import (
 	"testing"
 
+	"github.com/consensys/zkevm-monorepo/prover/maths/field"
 	"github.com/consensys/zkevm-monorepo/prover/protocol/compiler/dummy"
 	"github.com/consensys/zkevm-monorepo/prover/protocol/wizard"
 	"github.com/consensys/zkevm-monorepo/prover/zkevm/prover/hash/generic"
@@ -10,7 +11,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func MakeTestCaseKeccak(c []makeTestCase) (
+func MakeTestCaseKeccak(t *testing.T, c []makeTestCase) (
 	define wizard.DefineFunc,
 	prover wizard.ProverStep,
 ) {
@@ -38,13 +39,30 @@ func MakeTestCaseKeccak(c []makeTestCase) (
 			testdata.GenerateAndAssignGenDataModule(run, &gdms[i], c[i].HashNum, c[i].ToHash)
 		}
 		mod.Run(run)
+
+		// check the hash result
+		permTrace := GenerateTrace(mod.Provider.ScanStreams(run))
+		hi := mod.HashHi.GetColAssignment(run).IntoRegVecSaveAlloc()
+		lo := mod.HashLo.GetColAssignment(run).IntoRegVecSaveAlloc()
+		for i, expectedHash := range permTrace.HashOutPut {
+			// hashHi := hash[:16] ,  hashLo := hash[16:]
+			gotHashHi := hi[i].Bytes()
+			gotHashLo := lo[i].Bytes()
+			assert.Equal(t, expectedHash[:16], gotHashHi[16:])
+			assert.Equal(t, expectedHash[16:], gotHashLo[16:])
+		}
+
+		for i := len(permTrace.HashOutPut); i < len(hi); i++ {
+			assert.Equal(t, field.Zero(), hi[i])
+			assert.Equal(t, field.Zero(), lo[i])
+		}
 	}
 
 	return define, prover
 }
 
 func TestKeccak(t *testing.T) {
-	definer, prover := MakeTestCaseKeccak(testCases)
+	definer, prover := MakeTestCaseKeccak(t, testCases)
 	comp := wizard.Compile(definer, dummy.Compile)
 
 	proof := wizard.Prove(comp, prover)
