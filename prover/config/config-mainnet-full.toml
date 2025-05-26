@@ -1,5 +1,5 @@
 environment = "mainnet"
-version = "5.0.2"                              # TODO @gbotrel hunt all version definitions.
+version = "5.1.1"                              # TODO @gbotrel hunt all version definitions.
 assets_dir = "./prover-assets"
 log_level = 4                                  # TODO @gbotrel will be refactored with new logger.
 
@@ -8,18 +8,18 @@ retry_delays = [0, 1]
 
 [execution]
 prover_mode = "full"
-conflated_traces_dir = "/home/ubuntu/testing-mainnet-beta-v2/conflated"
-requests_root_dir = "/home/ubuntu/testing-mainnet-beta-v2/prover-execution"
+conflated_traces_dir = "/home/ubuntu/mainnet-test-2/conflated"
+requests_root_dir = "/home/ubuntu/mainnet-test-2/v2/execution"
 
 
 [blob_decompression]
 prover_mode = "full"
-requests_root_dir = "/home/ubuntu/testing-mainnet-beta-v2/prover-compression"
+requests_root_dir = "/home/ubuntu/mainnet-test-2/v2/compression"
 dict_paths = ["lib/compressor/compressor_dict.bin", "lib/compressor/dict/25-04-21.bin"]
 
 [aggregation]
 prover_mode = "full"
-requests_root_dir = "/home/ubuntu/testing-mainnet-beta-v2/prover-aggregation"
+requests_root_dir = "/home/ubuntu/mainnet-test-2/v2/aggregation"
 num_proofs = [10, 20, 50, 100, 200, 400]
 allowed_inputs = ["execution-dummy", "execution", "execution-large", "blob-decompression-dummy", "blob-decompression-v0", "blob-decompression-v1"]
 verifier_id = 1
@@ -72,7 +72,7 @@ PRECOMPILE_SHA2_BLOCKS = 200
 PRECOMPILE_RIPEMD_BLOCKS = 0
 PRECOMPILE_MODEXP_EFFECTIVE_CALLS = 32
 PRECOMPILE_ECADD_EFFECTIVE_CALLS = 1024
-PRECOMPILE_ECMUL_EFFECTIVE_CALLS = 32
+PRECOMPILE_ECMUL_EFFECTIVE_CALLS = 40
 PRECOMPILE_ECPAIRING_FINAL_EXPONENTIATIONS = 16
 PRECOMPILE_ECPAIRING_MILLER_LOOPS = 64
 PRECOMPILE_ECPAIRING_G2_MEMBERSHIP_CALLS = 64
@@ -122,7 +122,7 @@ PRECOMPILE_SHA2_BLOCKS = 400
 PRECOMPILE_RIPEMD_BLOCKS = 0
 PRECOMPILE_MODEXP_EFFECTIVE_CALLS = 64
 PRECOMPILE_ECADD_EFFECTIVE_CALLS = 32768
-PRECOMPILE_ECMUL_EFFECTIVE_CALLS = 64
+PRECOMPILE_ECMUL_EFFECTIVE_CALLS = 80
 PRECOMPILE_ECPAIRING_FINAL_EXPONENTIATIONS = 32
 PRECOMPILE_ECPAIRING_MILLER_LOOPS = 128
 PRECOMPILE_ECPAIRING_G2_MEMBERSHIP_CALLS = 128
